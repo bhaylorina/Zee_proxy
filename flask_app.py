@@ -4,6 +4,10 @@ import json
 import os
 
 app = Flask(__name__)
+@app.route('/')
+def home():
+    return "Server is awake!", 200
+    
 
 # --- Load Credentials ---
 def load_credentials():
