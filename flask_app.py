@@ -56,11 +56,11 @@ def play_channel(channel_file):
     print(f"\n[+] Playing Channel: {channel_id}")
     
     zee_data = fetch_from_zee5(channel_id)
-    print(f"ZEE5 RESPONSE: {zee_data}")
     if zee_data and 'keyOsDetails' in zee_data:
+        # Zee5 se jo URL mila, seedha uthao (koi replace nahi, koi CDN check nahi)
         url = zee_data['keyOsDetails']['video_token']
-        url = url.replace("index-connected.m3u8", "master.m3u8").replace("index.m3u8", "master.m3u8")
-        print(f"[+] Redirecting to Direct Akamai Stream...")
+        
+        print(f"[+] Redirecting to Direct Stream...")
         return redirect(url, code=302)
     else:
         print("[-] Blocked or Invalid Channel.")
